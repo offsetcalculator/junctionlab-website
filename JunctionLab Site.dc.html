@@ -110,9 +110,9 @@
       <section style="padding:clamp(28px,5cqi,64px) clamp(16px,5cqi,48px)">
         <div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:var(--space-8)">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-4)">
-            <sc-if value="{{ isQuizHero }}" hint-placeholder-val="{{ true }}"><h2 style="font-size:clamp(24px,3cqi,32px);margin:0">Latest videos</h2></sc-if>
+            <sc-if value="{{ isQuizHero }}" hint-placeholder-val="{{ true }}"><h2 style="font-size:clamp(24px,3cqi,32px);margin:0">All videos</h2></sc-if>
             <sc-if value="{{ isVideoHero }}" hint-placeholder-val="{{ false }}"><h2 style="font-size:clamp(24px,3cqi,32px);margin:0">More videos</h2></sc-if>
-            <button class="btn btn-ghost" onClick="{{ goLessons }}">See all <i class="ph ph-arrow-right"></i></button>
+            <button class="btn btn-ghost" onClick="{{ goLessons }}">Filter by type <i class="ph ph-arrow-right"></i></button>
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:clamp(12px,2cqi,24px)">
             <sc-for list="{{ shelf }}" as="l" hint-placeholder-count="4">
@@ -439,7 +439,7 @@ class Component extends DCLogic {
       onQueryKey:e=>{ if(e.key==='Enter') this.setState({page:'lessons', cat:'All'}); },
       clearQuery:()=>this.setState({query:''}),
       heroVideos:LESSONS.slice(0,4).map(card),
-      shelf:(hero==='video'?LESSONS.slice(4,8):LESSONS.slice(0,4)).map(card),
+      shelf:(hero==='video'?LESSONS.slice(4):LESSONS).map(card),
       topics:KINDS.map(([name,icon,sub])=>{const k=LESSONS.filter(l=>l.kind===name).length; return {name, icon, sub, count:k+(k>1?' videos':' video'), onClick:this.go('lessons',{cat:name, query:''})};}),
       cats:['All', ...KINDS.map(k=>k[0])].map(c=>({name:c, cls:c===s.cat?'btn btn-primary':'btn btn-secondary', onClick:()=>this.setState({cat:c})})),
       lessonList:filtered.map(card), noResults:filtered.length===0,
